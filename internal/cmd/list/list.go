@@ -1,7 +1,7 @@
 package list
 
 import (
-	"github.com/GFernandesS/gigo/internal/api"
+	"github.com/GFernandesS/gigo/internal/repositories"
 	"github.com/spf13/cobra"
 )
 
@@ -14,7 +14,7 @@ func GetCommand() *cobra.Command {
 }
 
 func run(cmd *cobra.Command, args []string) {
-	availableTemplates, err := api.ListTemplates()
+	availableTemplates, err := repositories.ListTemplates()
 
 	if err != nil {
 		return

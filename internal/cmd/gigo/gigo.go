@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/GFernandesS/gigo/internal/api"
+	"github.com/GFernandesS/gigo/internal/repositories"
 
 	"github.com/spf13/cobra"
 )
@@ -13,13 +14,13 @@ func GetCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "gigo [tech 1]  [tech 2] ...",
 		Short: "Generate a .gitignore file for your project",
-		Long:  "🗑️  Gigo is a command-line tool that helps you generate .gitignore files for your projects based on the technologies you are using based on https://gitignore.io.",
+		Long:  "🗑️  Gigo is a command-line tool that helps you generate .gitignore files for your projects based on the technologies you are using direct from terminal. Offline first.",
 		Args:  cobra.MinimumNArgs(1),
 		Run:   run,
 	}
 }
 
-func run(cmd *cobra.Command, args []string) {
+func run(_ *cobra.Command, args []string) {
 	if !validateTechsByTemplates(args) {
 		return
 	}
@@ -39,7 +40,7 @@ func run(cmd *cobra.Command, args []string) {
 }
 
 func validateTechsByTemplates(techs []string) bool {
-	availableTemplates, err := api.ListTemplates()
+	availableTemplates, err := repositories.ListTemplates()
 
 	if err != nil {
 		slog.Error("Error fetching available templates", "error", err)
