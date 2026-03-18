@@ -1,0 +1,1 @@
+//gitignore template content for golang
